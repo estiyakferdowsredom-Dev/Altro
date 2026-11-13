@@ -109,6 +109,36 @@ app.post('/create-event', async (req, res) => {
 
 const port = 8000;
 
+// Public: all future published events, soonest-first. Optional ?limit=n for the home page.
+app.get('/events', async (req, res) => {
+  try {
+    if (!eventsCollection) {
+      return res
+        .status(503)
+        .send({ message: 'Database is not connected yet — check the server logs.' });
+    }
+
+    const parsed = Number.parseInt(req.query.limit, 10);
+    const limit = Number.isFinite(parsed) && parsed > 0 ? parsed : 0; // 0 = no cap
+
+    // Local today as "yyyy-mm-dd" — string comparison works with the stored format.
+    const today = new Date().toLocaleDateString('en-CA');
+
+    let query = eventsCollection
+      .find({ status: 'published', eventDate: { $gte: today } })
+      .sort({ eventDate: 1, startTime: 1 }); // soonest upcoming first
+    if (limit > 0) {
+      query = query.limit(limit);
+    }
+
+    const events = await query.toArray();
+    res.send({ events });
+  } catch (err) {
+    console.error('Failed to load events:', err);
+    res.status(500).send({ message: 'Something went wrong while loading events.' });
+  }
+});
+
 app.get('/', (req, res) => {
   res.send('Hello World!');
 });

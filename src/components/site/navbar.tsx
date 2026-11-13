@@ -4,7 +4,7 @@ import { Logo } from "@/components/site/logo";
 
 const links = [
   { href: "#", label: "Home", active: true },
-  { href: "#events", label: "Upcoming events" },
+  { href: "/upcoming-events", label: "Upcoming events" },
   { href: "#impact", label: "Our impact" },
 ];
 

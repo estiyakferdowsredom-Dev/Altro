@@ -34,26 +34,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const EVENT_TYPES = [
-  "Cleanup",
-  "Plantation",
-  "Donation",
-  "Food Drive",
-  "Blood Drive",
-  "Teaching",
-  "Animal Care",
-  "Other",
-] as const;
+import { BACKEND_URL, EVENT_TYPES, UPCOMING_EVENTS_HREF, type EventType } from "@/lib/events";
 
-type EventType = (typeof EVENT_TYPES)[number];
 type Status = "draft" | "published";
 
 const DESCRIPTION_LIMIT = 500;
-// Route of the upcoming-events page; requirements say to redirect there on success.
-const UPCOMING_EVENTS_HREF = "/upcoming-events";
-
-// Express backend (Backend_server/index.js) that persists events to MongoDB.
-const BACKEND_URL = "http://localhost:8000";
 
 // Empty subscription — used only as a client-mounted signal below.
 const subscribeNoop = () => () => {};
