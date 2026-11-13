@@ -18,7 +18,7 @@ export default function Home() {
         <CommunityGallery />
         <Newsletter />
         {/* Bonus section (not in the required hierarchy) — kept after Newsletter */}
-        <WhySection />
+        {/* <WhySection /> */}
       </main>
       <SiteFooter />
     </div>

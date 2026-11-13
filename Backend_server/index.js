@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { MongoClient, ServerApiVersion } from 'mongodb';
+import { MongoClient, ObjectId, ServerApiVersion } from 'mongodb';
 import 'dotenv/config';
 
 const app = express();
@@ -126,7 +126,8 @@ app.get('/events', async (req, res) => {
 
     let query = eventsCollection
       .find({ status: 'published', eventDate: { $gte: today } })
-      .sort({ eventDate: 1, startTime: 1 }); // soonest upcoming first
+      .sort({ eventDate: 1, startTime: 1 }) // soonest upcoming first
+      .project({ nidImage: 0 }); // NID photocopy is for verification, never public
     if (limit > 0) {
       query = query.limit(limit);
     }
@@ -136,6 +137,37 @@ app.get('/events', async (req, res) => {
   } catch (err) {
     console.error('Failed to load events:', err);
     res.status(500).send({ message: 'Something went wrong while loading events.' });
+  }
+});
+
+// Public: a single published event by id.
+app.get('/events/:id', async (req, res) => {
+  try {
+    if (!eventsCollection) {
+      return res
+        .status(503)
+        .send({ message: 'Database is not connected yet — check the server logs.' });
+    }
+
+    const { id } = req.params;
+    if (!ObjectId.isValid(id)) {
+      return res.status(404).send({ message: 'Event not found.' });
+    }
+
+    const doc = await eventsCollection.findOne({
+      _id: new ObjectId(id),
+      status: 'published',
+    });
+    if (!doc) {
+      return res.status(404).send({ message: 'Event not found.' });
+    }
+
+    // Never expose the NID photocopy publicly — only whether it was provided.
+    const { nidImage, ...event } = doc;
+    res.send({ event, organizerVerified: Boolean(nidImage) });
+  } catch (err) {
+    console.error('Failed to load event:', err);
+    res.status(500).send({ message: 'Something went wrong while loading the event.' });
   }
 });
 
