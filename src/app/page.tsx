@@ -1,5 +1,6 @@
 import { Banner } from "@/components/site/banner";
 import { CommunityGallery } from "@/components/site/community-gallery";
+import { FeatureSection } from "@/components/site/feature-section";
 import { Navbar } from "@/components/site/navbar";
 import { Newsletter } from "@/components/site/newsletter";
 import { RecentEvents } from "@/components/site/recent-events";
@@ -12,10 +13,12 @@ export default function Home() {
       <Navbar />
       <main className="flex flex-1 flex-col">
         <Banner />
+        <FeatureSection />
         <RecentEvents />
-        <WhySection />
         <CommunityGallery />
         <Newsletter />
+        {/* Bonus section (not in the required hierarchy) — kept after Newsletter */}
+        <WhySection />
       </main>
       <SiteFooter />
     </div>
