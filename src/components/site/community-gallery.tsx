@@ -6,13 +6,13 @@ import Image from "next/image";
  */
 export function CommunityGallery() {
   return (
-    <section id="community" className="bg-[#faf8f4] w-full">
+    <section id="community" className="bg-cream scroll-mt-16 w-full">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="max-w-xl">
           <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
             From the community
           </p>
-          <h2 className="text-accent-slate font-serif mt-3 text-4xl leading-tight font-semibold sm:text-5xl">
+          <h2 className="text-ink font-serif mt-3 text-4xl leading-tight font-semibold sm:text-5xl">
             This is what <span className="text-brand italic">together</span>{" "}
             looks like.
           </h2>
@@ -37,8 +37,8 @@ export function CommunityGallery() {
               fill
               className="object-cover"
             />
-            <div className="bg-white/85 absolute right-3 bottom-3 left-3 rounded-sm p-3 backdrop-blur-sm">
-              <p className="text-accent-slate font-serif text-sm font-semibold">
+            <div className="bg-card/90 absolute right-3 bottom-3 left-3 rounded-sm p-3 backdrop-blur-sm">
+              <p className="text-ink font-serif text-sm font-semibold">
                 Eastside Garden Day
               </p>
               <p className="text-muted-foreground text-xs">

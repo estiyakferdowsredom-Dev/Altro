@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Logo } from "@/components/site/logo";
 
 /* Simple brand icons, drawn inline because lucide-react ships no brand icons. */
@@ -42,9 +44,30 @@ const socials = [
 ];
 
 const columns = [
-  { title: "Explore", links: ["Upcoming events", "Our impact", "Post an event"] },
-  { title: "Business", links: ["About us", "Community stories", "Partner with us"] },
-  { title: "Support", links: ["Help center", "Contact", "Safety"] },
+  {
+    title: "Explore",
+    links: [
+      { label: "Upcoming events", href: "/upcoming-events" },
+      { label: "Our impact", href: "/#community" },
+      { label: "Post an event", href: "/create-event" },
+    ],
+  },
+  {
+    title: "Business",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Community stories", href: "/about#stories" },
+      { label: "Partner with us", href: "/about#partner" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Help center", href: "/support#help" },
+      { label: "Contact", href: "/support#contact" },
+      { label: "Safety", href: "/support#safety" },
+    ],
+  },
 ];
 
 /**
@@ -85,13 +108,13 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
                       className="text-sm text-white/70 transition-colors hover:text-white"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -101,7 +124,7 @@ export function SiteFooter() {
       </div>
 
       {/* Legal bar */}
-      <div className="border-accent-slate-border border-t">
+      <div className="border-white/15 border-t">
         <div className="text-white/60 mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs sm:flex-row sm:px-6 lg:px-8">
           <p>&copy; 2026 Altro Collective. All rights reserved.</p>
           <p>Made by neighbors, for neighbors.</p>

@@ -23,19 +23,19 @@ export function Newsletter() {
 
         <form action="#" className="lg:justify-self-end lg:w-full lg:max-w-md">
           <div className="flex gap-2">
-            <label className="bg-card relative flex h-11 flex-1 items-center gap-2 rounded-lg px-3">
-              <Mail className="text-accent-slate size-4" />
+            <label className="bg-background/95 ring-border relative flex h-11 flex-1 items-center gap-2 rounded-lg px-3 ring-1">
+              <Mail className="text-ink size-4" />
               <input
                 type="email"
                 name="newsletter-email"
                 required
                 placeholder="Your email address"
-                className="text-accent-slate placeholder:text-muted-foreground w-full bg-transparent text-sm outline-none"
+                className="text-ink placeholder:text-muted-foreground w-full bg-transparent text-sm outline-none"
               />
             </label>
             <button
               type="submit"
-              className="bg-accent-slate text-primary-foreground hover:bg-accent-slate/90 inline-flex h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors"
+              className="bg-accent-slate text-white hover:bg-accent-slate/90 inline-flex h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors"
             >
               Keep me in the loop
               <ArrowRight className="size-4" />

@@ -13,13 +13,13 @@ type Filter = "All" | EventType;
 // Skeletons keep the grid height stable while the request is in flight.
 function SkeletonCard() {
   return (
-    <div className="bg-cream border-accent-slate/15 animate-pulse overflow-hidden rounded-xl border">
-      <div className="bg-accent-slate/15 aspect-[4/3]" />
+    <div className="bg-cream border-ink/15 animate-pulse overflow-hidden rounded-xl border">
+      <div className="bg-ink/15 aspect-[4/3]" />
       <div className="space-y-3 p-5">
-        <div className="bg-accent-slate/15 h-5 w-20 rounded-full" />
-        <div className="bg-accent-slate/15 h-5 w-3/4 rounded" />
-        <div className="bg-accent-slate/15 h-4 w-1/2 rounded" />
-        <div className="bg-accent-slate/15 h-9 w-28 rounded-lg" />
+        <div className="bg-ink/15 h-5 w-20 rounded-full" />
+        <div className="bg-ink/15 h-5 w-3/4 rounded" />
+        <div className="bg-ink/15 h-4 w-1/2 rounded" />
+        <div className="bg-ink/15 h-9 w-28 rounded-lg" />
       </div>
     </div>
   );
@@ -63,9 +63,9 @@ export function UpcomingEventsGrid() {
 
   if (events.length === 0) {
     return (
-      <div className="bg-cream border-accent-slate/15 rounded-xl border border-dashed p-12 text-center">
+      <div className="bg-cream border-ink/15 rounded-xl border border-dashed p-12 text-center">
         <HandHeart className="text-brand mx-auto size-10" />
-        <h2 className="text-accent-slate font-serif mt-4 text-2xl font-semibold">
+        <h2 className="text-ink font-serif mt-4 text-2xl font-semibold">
           No upcoming events yet
         </h2>
         <p className="text-muted-foreground mx-auto mt-2 max-w-sm text-sm leading-relaxed">
@@ -73,7 +73,7 @@ export function UpcomingEventsGrid() {
         </p>
         <Link
           href="/create-event"
-          className="bg-brand text-primary-foreground hover:bg-brand/90 mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg px-5 text-sm font-semibold transition"
+          className="bg-brand text-white hover:bg-brand/90 mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg px-5 text-sm font-semibold transition"
         >
           Create an event
           <ArrowRight className="size-4" />
@@ -94,8 +94,8 @@ export function UpcomingEventsGrid() {
             onClick={() => setFilter(type)}
             className={
               filter === type
-                ? "bg-brand text-primary-foreground rounded-full px-4 py-1.5 text-sm font-semibold transition"
-                : "text-accent-slate hover:bg-accent-slate/10 border-accent-slate/25 rounded-full border px-4 py-1.5 text-sm font-medium transition"
+                ? "bg-brand text-white rounded-full px-4 py-1.5 text-sm font-semibold transition"
+                : "text-ink hover:bg-ink/10 border-ink/25 rounded-full border px-4 py-1.5 text-sm font-medium transition"
             }
           >
             {type}
@@ -108,9 +108,9 @@ export function UpcomingEventsGrid() {
       </p>
 
       {filtered.length === 0 ? (
-        <div className="bg-cream border-accent-slate/15 flex flex-col items-center gap-3 rounded-xl border border-dashed p-10 text-center">
-          <FilterX className="text-accent-slate/50 size-8" />
-          <p className="text-accent-slate font-medium">
+        <div className="bg-cream border-ink/15 flex flex-col items-center gap-3 rounded-xl border border-dashed p-10 text-center">
+          <FilterX className="text-ink/50 size-8" />
+          <p className="text-ink font-medium">
             No {filter} events yet — try another type.
           </p>
           <button

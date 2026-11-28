@@ -45,7 +45,7 @@ export function FeatureSection() {
           <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
             Why Altro works
           </p>
-          <h2 className="text-accent-slate font-serif mt-3 text-3xl leading-tight font-semibold sm:text-4xl">
+          <h2 className="text-ink font-serif mt-3 text-3xl leading-tight font-semibold sm:text-4xl">
             Everything you need to <span className="text-brand italic">do good.</span>
           </h2>
           <p className="text-muted-foreground mt-3 text-[15px] leading-relaxed">
@@ -57,12 +57,12 @@ export function FeatureSection() {
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="bg-background border-accent-slate/15 hover:border-brand/40 rounded-xl border p-6 transition hover:shadow-md"
+              className="bg-background border-ink/15 hover:border-brand/40 rounded-xl border p-6 transition hover:shadow-md"
             >
               <span className="bg-brand/15 text-brand flex size-10 items-center justify-center rounded-lg">
                 <feature.icon className="size-5" />
               </span>
-              <h3 className="text-accent-slate font-serif mt-4 text-lg font-semibold">
+              <h3 className="text-ink font-serif mt-4 text-lg font-semibold">
                 {feature.title}
               </h3>
               <p className="text-muted-foreground mt-2 text-sm leading-relaxed">

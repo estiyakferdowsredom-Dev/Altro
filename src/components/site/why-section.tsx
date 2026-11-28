@@ -35,7 +35,7 @@ export function WhySection() {
                 className="object-cover"
               />
             </div>
-            <figure className="bg-plum text-background rounded-sm p-5 leading-snug">
+            <figure className="bg-plum text-white rounded-sm p-5 leading-snug">
               <Quote className="text-brand-100 size-5" />
               <blockquote className="font-serif text-lg italic">
                 &ldquo;I came to help. I left feeling at home.&rdquo;
@@ -49,7 +49,7 @@ export function WhySection() {
           <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
             Why Altro
           </p>
-          <h2 className="text-accent-slate font-serif mt-4 text-4xl leading-tight font-semibold sm:text-5xl">
+          <h2 className="text-ink font-serif mt-4 text-4xl leading-tight font-semibold sm:text-5xl">
             Community isn&rsquo;t a place.{" "}
             <span className="text-brand italic">
               It&rsquo;s something we practice.
@@ -76,7 +76,7 @@ export function WhySection() {
 
           <Link
             href="#story"
-            className="bg-accent-slate hover:bg-accent-slate/90 mt-9 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition-colors"
+            className="bg-accent-slate hover:bg-ink/90 mt-9 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition-colors"
           >
             Our story
             <ArrowRight className="size-4" />

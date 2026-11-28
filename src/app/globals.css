@@ -27,6 +27,7 @@
   --color-brand: var(--brand);
   --color-brand-100: var(--brand-100);
   --color-brand-foreground: var(--brand-foreground);
+  --color-ink: var(--ink);
   --color-accent-slate: var(--accent-slate);
   --color-accent-slate-border: var(--accent-slate-border);
   --color-cream: var(--cream);
@@ -75,6 +76,7 @@
   --brand: #c66b62;
   --brand-100: #efb3ab;
   --brand-foreground: #ffffff;
+  --ink: #33475a;
   --accent-slate: #33475a;
   --accent-slate-border: #3e5468;
   --cream: #f3ede2;
@@ -99,19 +101,21 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  /* Altro dark theme: a slate-navy ramp instead of neutral near-black, so the
+     navbar (bg-background) and content pages (bg-cream) read as one surface. */
+  --background: oklch(0.28 0.03 250);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.32 0.03 250);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.32 0.03 250);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.36 0.03 250);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted: oklch(0.36 0.03 250);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.36 0.03 250);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
@@ -130,8 +134,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-}
 
+  /* Altro brand tokens — brighter accent, slate-navy surfaces */
+  --brand: #e58a80;
+  --brand-100: #f3c3bd;
+  --cream: oklch(0.28 0.03 250);
+  --plum: #4a3b42;
+  --ink: #e6edf5;
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -59,5 +59,7 @@ Current theme: social development & community service. These are the binding req
 
 ## Current Notes
 
-- Stack: Next.js App Router + React 19 + Tailwind v4 + shadcn (Base UI). DB is expected to be MongoDB (per requirements) — not yet set up.
+- Stack: Next.js App Router + React 19 + Tailwind v4 + shadcn (Base UI). Express + MongoDB API lives in `Backend_server/` on port 8000.
+- Auth foundation is in place with BetterAuth (email/password + Google, JWT plugin, toasts, protected routes, conditional navbar). Google needs OAuth credentials in `Backend_server/.env` plus the port-8000 callback URI to activate the button. The frontend installs `better-auth` with `--legacy-peer-deps` because of an existing Babel peer conflict from shadcn.
+- All required features are implemented: Join Event, Joined Events, Manage Events (edit/delete with ownership checks), create/update/auth validation, theme toggle, profile update, and the Joined badge/count extra feature. Remaining external step: set `BETTER_AUTH_SECRET` (and Google credentials if the button is wanted).
 - Existing public section components already match the theme and stay as-is.

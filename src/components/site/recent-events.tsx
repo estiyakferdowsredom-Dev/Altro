@@ -10,12 +10,12 @@ import { EventCard } from "@/app/upcoming-events/card";
 
 function SkeletonCard() {
   return (
-    <div className="bg-cream border-accent-slate/15 animate-pulse overflow-hidden rounded-xl border">
-      <div className="bg-accent-slate/15 aspect-[4/3]" />
+    <div className="bg-cream border-ink/15 animate-pulse overflow-hidden rounded-xl border">
+      <div className="bg-ink/15 aspect-[4/3]" />
       <div className="space-y-3 p-5">
-        <div className="bg-accent-slate/15 h-5 w-20 rounded-full" />
-        <div className="bg-accent-slate/15 h-5 w-3/4 rounded" />
-        <div className="bg-accent-slate/15 h-9 w-28 rounded-lg" />
+        <div className="bg-ink/15 h-5 w-20 rounded-full" />
+        <div className="bg-ink/15 h-5 w-3/4 rounded" />
+        <div className="bg-ink/15 h-9 w-28 rounded-lg" />
       </div>
     </div>
   );
@@ -37,13 +37,13 @@ export function RecentEvents() {
   }, []);
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section id="events" className="bg-background scroll-mt-16 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
             What&apos;s happening
           </p>
-          <h2 className="text-accent-slate font-serif mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
+          <h2 className="text-ink font-serif mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
             Recent upcoming <span className="text-brand italic">events.</span>
           </h2>
         </div>
@@ -68,8 +68,8 @@ export function RecentEvents() {
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="bg-cream border-accent-slate/15 rounded-xl border border-dashed p-10 text-center">
-            <p className="text-accent-slate font-medium">No upcoming events yet.</p>
+          <div className="bg-cream border-ink/15 rounded-xl border border-dashed p-10 text-center">
+            <p className="text-ink font-medium">No upcoming events yet.</p>
             <Link
               href="/create-event"
               className="text-brand mt-2 inline-block text-sm font-semibold hover:underline"

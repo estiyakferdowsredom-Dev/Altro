@@ -28,10 +28,10 @@ function DetailsSkeleton() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="animate-pulse space-y-6">
-        <div className="bg-accent-slate/15 aspect-[16/7] rounded-xl" />
-        <div className="bg-accent-slate/15 h-8 w-2/3 rounded" />
-        <div className="bg-accent-slate/15 h-4 w-1/2 rounded" />
-        <div className="bg-accent-slate/15 h-24 w-full rounded-xl" />
+        <div className="bg-ink/15 aspect-[16/7] rounded-xl" />
+        <div className="bg-ink/15 h-8 w-2/3 rounded" />
+        <div className="bg-ink/15 h-4 w-1/2 rounded" />
+        <div className="bg-ink/15 h-24 w-full rounded-xl" />
       </div>
     </div>
   );

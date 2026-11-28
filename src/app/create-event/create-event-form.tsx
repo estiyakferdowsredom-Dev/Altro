@@ -8,7 +8,6 @@ import {
   Building2,
   CircleCheck,
   IdCard,
-  ImagePlus,
   Mail,
   MapPin,
   UserRound,
@@ -34,7 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { BACKEND_URL, EVENT_TYPES, UPCOMING_EVENTS_HREF, type EventType } from "@/lib/events";
+import { BACKEND_URL, EVENT_TYPES, UPCOMING_EVENTS_HREF, validateEvent, type EventType } from "@/lib/events";
 
 type Status = "draft" | "published";
 
@@ -90,29 +89,19 @@ export function CreateEventForm() {
   const nidPreview = isUsableNidUrl && !nidBroken ? nidUrl : null;
 
   function validate(target: Status): string | null {
-    if (!title.trim()) {
-      return "Give your event a title first.";
-    }
-    if (target === "draft") {
-      return null;
-    }
-    if (thumbnailUrl && !isUsableUrl) {
-      return "Thumbnail image URL must start with http:// or https://.";
-    }
-    if (!eventType) {
-      return "Choose an event type.";
-    }
-    if (!location.trim()) {
-      return "Location is required.";
-    }
-    if (!eventDate || !startTime) {
-      return "Pick an event date and start time.";
-    }
-    // "Future only": today is allowed, yesterday is not.
-    if (new Date(`${eventDate}T23:59:59`) < new Date()) {
-      return "Pick a future date — past dates aren't allowed.";
-    }
-    return null;
+    return validateEvent(
+      {
+        title,
+        description,
+        eventType,
+        thumbnail: thumbnailUrl,
+        location,
+        eventDate,
+        startTime,
+        status: target,
+      },
+      minDate
+    );
   }
 
   async function submit(target: Status) {
@@ -128,6 +117,7 @@ export function CreateEventForm() {
     try {
       const res = await fetch(`${BACKEND_URL}/create-event`, {
         method: "POST",
+        credentials: "include", // sends the auth cookie so the event has a real owner
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: title.trim(),
@@ -144,6 +134,10 @@ export function CreateEventForm() {
           status: target,
         }),
       });
+      if (res.status === 401) {
+        router.push("/login?next=%2Fcreate-event");
+        return;
+      }
       if (!res.ok) {
         // The backend sends { message } for validation/DB problems — surface it.
         const data = await res.json().catch(() => null);
@@ -171,13 +165,13 @@ export function CreateEventForm() {
         event.preventDefault();
         submit("published");
       }}
-      className="bg-cream border-accent-slate/15 overflow-hidden rounded-xl border"
+      className="bg-cream border-ink/15 overflow-hidden rounded-xl border"
     >
       {/* 01 — The essentials */}
       <div className="grid gap-6 px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
         <header>
           <p className="text-brand font-serif text-3xl italic">01</p>
-          <h2 className="text-accent-slate font-serif mt-1 text-2xl font-semibold">
+          <h2 className="text-ink font-serif mt-1 text-2xl font-semibold">
             The essentials
           </h2>
           <p className="text-muted-foreground mt-2 text-sm leading-snug">
@@ -189,7 +183,7 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="event-title"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Event title
             </label>
@@ -206,7 +200,7 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="event-description"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Description
             </label>
@@ -225,7 +219,7 @@ export function CreateEventForm() {
 
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
             <div className="space-y-1.5">
-              <span className="text-accent-slate text-sm font-semibold">
+              <span className="text-ink text-sm font-semibold">
                 Event type
               </span>
               <Select
@@ -248,7 +242,7 @@ export function CreateEventForm() {
             <div className="space-y-1.5">
               <label
                 htmlFor="event-location"
-                className="text-accent-slate text-sm font-semibold"
+                className="text-ink text-sm font-semibold"
               >
                 Location
               </label>
@@ -268,13 +262,13 @@ export function CreateEventForm() {
         </div>
       </div>
 
-      <hr className="border-accent-slate/10" />
+      <hr className="border-ink/10" />
 
       {/* 02 — Date & time */}
       <div className="grid gap-6 px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
         <header>
           <p className="text-brand font-serif text-3xl italic">02</p>
-          <h2 className="text-accent-slate font-serif mt-1 text-2xl font-semibold">
+          <h2 className="text-ink font-serif mt-1 text-2xl font-semibold">
             Date &amp; time
           </h2>
           <p className="text-muted-foreground mt-2 text-sm leading-snug">
@@ -286,7 +280,7 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="event-date"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Event date
             </label>
@@ -304,7 +298,7 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="event-start-time"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Start time
             </label>
@@ -319,13 +313,13 @@ export function CreateEventForm() {
         </div>
       </div>
 
-      <hr className="border-accent-slate/10" />
+      <hr className="border-ink/10" />
 
       {/* 03 — Cover image */}
       <div className="grid gap-6 px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
         <header>
           <p className="text-brand font-serif text-3xl italic">03</p>
-          <h2 className="text-accent-slate font-serif mt-1 text-2xl font-semibold">
+          <h2 className="text-ink font-serif mt-1 text-2xl font-semibold">
             Cover image
           </h2>
           <p className="text-muted-foreground mt-2 text-sm leading-snug">
@@ -337,9 +331,12 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="event-thumbnail"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Thumbnail image URL
+              <span className="text-muted-foreground ml-1 text-xs font-normal">
+                (optional)
+              </span>
             </label>
             <Input
               id="event-thumbnail"
@@ -354,37 +351,29 @@ export function CreateEventForm() {
             />
           </div>
 
-          {/* Preview box — the mock's drop area. Actual upload needs the API; until then a valid URL renders a preview here. */}
-          <div className="bg-background/60 border-accent-slate/30 flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed">
-            {preview ? (
-              // Arbitrary remote URLs aren't in next.config's image allowlist yet, hence the plain img tag.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={preview}
-                alt="Preview of your event cover image"
-                className="size-full object-cover"
-                onError={() => setImageBroken(true)}
-              />
-            ) : (
-              <div className="text-center">
-                <ImagePlus className="text-muted-foreground mx-auto size-6" />
-                <p className="text-sm font-medium">Or drop an image here</p>
-                <p className="text-muted-foreground mt-1 text-xs">
-                  JPG or PNG &middot; Up to 5 MB
-                </p>
-              </div>
-            )}
-          </div>
+          {/* Preview only appears once an optional URL is provided. */}
+          {preview && (
+            <div className="bg-background/60 border-ink/30 flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed">
+            {/* Arbitrary remote URLs aren't in next/image's allowlist, hence the plain img tag. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={preview}
+              alt="Preview of your event cover image"
+              className="size-full object-cover"
+              onError={() => setImageBroken(true)}
+            />
+            </div>
+          )}
         </div>
       </div>
 
-      <hr className="border-accent-slate/10" />
+      <hr className="border-ink/10" />
 
       {/* 04 — About the organizer */}
       <div className="grid gap-6 px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10">
         <header>
           <p className="text-brand font-serif text-3xl italic">04</p>
-          <h2 className="text-accent-slate font-serif mt-1 text-2xl font-semibold">
+          <h2 className="text-ink font-serif mt-1 text-2xl font-semibold">
             About the organizer
           </h2>
           <p className="text-muted-foreground mt-2 text-sm leading-snug">
@@ -397,7 +386,7 @@ export function CreateEventForm() {
             <div className="space-y-1.5">
               <label
                 htmlFor="organizer-name"
-                className="text-accent-slate text-sm font-semibold"
+                className="text-ink text-sm font-semibold"
               >
                 Organizer name
               </label>
@@ -417,7 +406,7 @@ export function CreateEventForm() {
             <div className="space-y-1.5">
               <label
                 htmlFor="organizer-email"
-                className="text-accent-slate text-sm font-semibold"
+                className="text-ink text-sm font-semibold"
               >
                 Organizer email
               </label>
@@ -439,7 +428,7 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="organizer-organization"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               Person or organization
             </label>
@@ -459,9 +448,12 @@ export function CreateEventForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="organizer-nid"
-              className="text-accent-slate text-sm font-semibold"
+              className="text-ink text-sm font-semibold"
             >
               National ID photocopy (image URL)
+              <span className="text-muted-foreground ml-1 text-xs font-normal">
+                (optional)
+              </span>
             </label>
             <div className="relative">
               <IdCard className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
@@ -478,35 +470,27 @@ export function CreateEventForm() {
               />
             </div>
             <p className="text-muted-foreground text-xs">
-              Upload your NID photo to an image host (e.g. imgbb) and paste the
-              link here.
+              Optional — upload your NID photo to an image host (e.g. imgbb) and
+              paste the link here.
             </p>
           </div>
 
-          {/* NID preview — same pattern as the cover-image preview above. */}
-          <div className="bg-background/60 border-accent-slate/30 flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed">
-            {nidPreview ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={nidPreview}
-                alt="Preview of the organizer's national ID photocopy"
-                className="size-full object-cover"
-                onError={() => setNidBroken(true)}
-              />
-            ) : (
-              <div className="text-center">
-                <IdCard className="text-muted-foreground mx-auto size-6" />
-                <p className="text-sm font-medium">NID photocopy preview</p>
-                <p className="text-muted-foreground mt-1 text-xs">
-                  A clear photo of both sides works best
-                </p>
-              </div>
-            )}
-          </div>
+          {/* NID preview only when an optional URL is provided. */}
+          {nidPreview && (
+            <div className="bg-background/60 border-ink/30 flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={nidPreview}
+              alt="Preview of the organizer&apos;s national ID photocopy"
+              className="size-full object-cover"
+              onError={() => setNidBroken(true)}
+            />
+            </div>
+          )}
         </div>
       </div>
 
-      <hr className="border-accent-slate/10" />
+      <hr className="border-ink/10" />
 
       {/* Actions + result dialog (errors stay inline) */}
       <div className="space-y-3 px-6 py-6 sm:px-10">
@@ -529,7 +513,7 @@ export function CreateEventForm() {
         >
           <DialogContent showCloseButton={false}>
             <DialogHeader>
-              <DialogTitle className="text-accent-slate flex items-center gap-2 text-lg font-semibold">
+              <DialogTitle className="text-ink flex items-center gap-2 text-lg font-semibold">
                 <CircleCheck className="size-5 text-emerald-600" />
                 {savedStatus === "published"
                   ? "Your event is live!"
@@ -547,7 +531,7 @@ export function CreateEventForm() {
                   render={
                     <Button
                       onClick={() => router.push(UPCOMING_EVENTS_HREF)}
-                      className="bg-brand text-primary-foreground hover:bg-brand/90 font-semibold"
+                      className="bg-brand text-white hover:bg-brand/90 font-semibold"
                     >
                       View upcoming events
                       <ArrowRight className="size-4" />
@@ -566,14 +550,14 @@ export function CreateEventForm() {
             variant="ghost"
             disabled={submitting}
             onClick={() => submit("draft")}
-            className="text-accent-slate hover:bg-accent-slate/10 font-semibold"
+            className="text-ink hover:bg-ink/10 font-semibold"
           >
             Save as draft
           </Button>
           <Button
             type="submit"
             disabled={submitting}
-            className="bg-brand text-primary-foreground hover:bg-brand/90 h-9 px-5 font-semibold"
+            className="bg-brand text-white hover:bg-brand/90 h-9 px-5 font-semibold"
           >
             Publish event
             <ArrowRight className="size-4" />

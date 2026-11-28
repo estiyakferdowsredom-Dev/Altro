@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { AuthProvider } from "@/lib/auth-context";
+import { ThemeProvider } from "@/components/site/theme-provider";
+import { Toaster } from "@/components/ui/toast";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +33,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        {/* Apply the saved theme before paint to avoid a flash of the wrong theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("altro-theme");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}',
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <AuthProvider>
+          <ThemeProvider>
+            <Toaster>{children}</Toaster>
+          </ThemeProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }

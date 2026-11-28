@@ -12,7 +12,7 @@ export default function UpcomingEventsPage() {
           <p className="text-brand text-xs font-bold tracking-[0.2em] uppercase">
             Mark your calendar
           </p>
-          <h1 className="text-accent-slate font-serif mt-3 text-4xl leading-tight font-semibold sm:text-5xl">
+          <h1 className="text-ink font-serif mt-3 text-4xl leading-tight font-semibold sm:text-5xl">
             Upcoming <span className="text-brand italic">events.</span>
           </h1>
           <p className="text-muted-foreground mt-3 max-w-xl text-[15px] leading-relaxed">
