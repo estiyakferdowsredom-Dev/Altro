@@ -1,6 +1,6 @@
 # Project Guidelines
 
-> **Product requirements live in `REQUIREMENTS.md`** — read it before starting feature work. This file covers only repo conventions and gotchas.
+> This file covers repo conventions and gotchas.
 
 ## Architecture
 
@@ -47,5 +47,5 @@
 - The JWT plugin issues verifiable JWTs at `/api/auth/token` — useful if an examiner asks for literal JWT validation. The primary session is still the `better-auth.session_token` cookie.
 - `/login`, `/register`, `/create-event`, `/joined-events`, `/manage-events`, `/profile` all exist with real data. Join writes to `joinedBy`; Joined/Manage are BetterAuth-protected; Manage enforces `creatorEmail` ownership on PATCH/DELETE. Shared `validateEvent` in `src/lib/events.ts` is used by Create and Manage forms.
 - Theme toggle: `ThemeProvider` in `src/components/site/theme-provider.tsx` + pre-paint script in layout + `.dark` overrides in `globals.css`. Navbar has the sun/moon button. Extra feature: "Joined" badge + going count on `EventCard`.
-- Banner, gallery, newsletter, and footer are finished per `REQUIREMENTS.md` — don't restyle them. `WhySection` is intentionally commented out in `src/app/page.tsx`.
+- Banner, gallery, newsletter, and footer are finished — don't restyle them. `WhySection` is intentionally commented out in `src/app/page.tsx`.
 - Unused scaffold to leave alone: `src/lib/highlighter.tsx` + `src/hooks/use-highlighted-code.ts` (`shiki`), and UI primitives like `command` (`cmdk`), `carousel` (`embla`), and `input-otp` that no route imports.
